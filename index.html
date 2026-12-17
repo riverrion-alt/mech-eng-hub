@@ -331,6 +331,27 @@
   .tab-date { display:block; font-size:.68rem; font-weight:400; opacity:.75; letter-spacing:.5px; }
   .sub-tabs button .tab-date { margin-top:1px; }
   #nu-menu .quiz-card + .quiz-card { margin-top: 12px; }
+  #nu-menu .quiz-card + .nu-date { margin-top: 30px; }
+  /* Notification bell */
+  #notif { position: fixed; top: 14px; right: 16px; z-index: 300; }
+  body:has(.view.quiz-open) #notif { display: none; }
+  #notif-btn { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #334155; background: #111c33; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background .15s, border-color .15s; }
+  #notif-btn:hover, #notif-btn[aria-expanded="true"] { background: #1b2a47; border-color: var(--theme); }
+  #notif-btn svg { width: 22px; height: 22px; }
+  #notif-badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #f02849; color: #fff; font-size: .72rem; font-weight: 800; line-height: 20px; text-align: center; border: 2px solid var(--bg); box-sizing: content-box; }
+  #notif-badge[hidden] { display: none; }
+  #notif-pop { position: absolute; top: 54px; right: 0; width: min(320px, calc(100vw - 32px)); background: #111c33; border: 1px solid #334155; border-radius: 12px; padding: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+  #notif-pop[hidden] { display: none; }
+  .notif-head { padding: 8px 10px 6px; font-size: .78rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .notif-item { display: block; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 8px; padding: 10px; color: var(--text); font: inherit; cursor: pointer; }
+  .notif-item:hover { background: rgba(255,255,255,.06); }
+  .notif-item b { display: block; font-size: .95rem; }
+  .notif-item span { display: block; font-size: .82rem; color: var(--muted); margin-top: 1px; }
+  .notif-item em { display: block; font-style: normal; font-size: .76rem; color: var(--muted); margin-top: 3px; letter-spacing: .03em; }
+  .notif-item.is-new { background: rgba(240,40,73,.08); }
+  .notif-item.is-new em { color: #ff6b85; font-weight: 600; }
+  .notif-empty { padding: 12px 10px; color: var(--muted); font-size: .9rem; }
+  .new-tag { display:inline-block; margin-left:10px; padding:2px 9px; border-radius:999px; font-size:.68rem; font-weight:800; letter-spacing:1.2px; background:var(--theme); color:#0f172a; vertical-align:middle; }
   #mn-menu .quiz-card + .quiz-card { margin-top: 12px; }
   #mn-quiz .q-nav-wrap { position: fixed; top: 0; left: 0; bottom: 0; width: min(330px, 88vw); margin: 0; border-radius: 0 12px 12px 0; z-index: 100; overflow-y: auto; transform: translateX(-105%); transition: transform .22s ease; visibility: hidden; padding: 16px; box-shadow: 8px 0 30px rgba(0,0,0,.5); }
   #mn-quiz.nav-open .q-nav-wrap { transform: none; visibility: visible; }
@@ -405,6 +426,14 @@
 </style>
 </head>
 <body>
+<!-- Notifications -->
+<div id="notif">
+  <button id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notif-pop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+    <span id="notif-badge" hidden>0</span>
+  </button>
+  <div id="notif-pop" hidden></div>
+</div>
 
 <!-- HOME VIEW -->
 <div class="view active" id="view-home">
@@ -668,7 +697,7 @@
     <div class="sub-tabs">
       <button class="active" data-target="mesl-elements">Elements 1</button>
       <button data-target="mesl-elements2">Elements 2</button>
-      <button data-target="mesl-new">New Upload<span class="tab-date">Dec 6, 2026</span></button>
+      <button data-target="mesl-new">New Upload</button>
       <button data-target="mesl-problems">Supplementary Problems</button>
     </div>
   </div>
@@ -777,6 +806,15 @@
 
         <div class="panel" id="mesl-new">
       <div id="nu-menu">
+        <p class="nu-date">NEW UPLOAD &middot; December 17, 2026</p>
+        <button class="quiz-card" id="new3-open" type="button">
+          <span class="quiz-card-title">MESL 1<span class="new-tag">NEW</span></span>
+          <span class="quiz-card-sub">50 questions. Questions and answers are shuffled every time.</span>
+        </button>
+        <button class="quiz-card" id="new4-open" type="button">
+          <span class="quiz-card-title">MESL 2<span class="new-tag">NEW</span></span>
+          <span class="quiz-card-sub">50 questions. Questions and answers are shuffled every time.</span>
+        </button>
         <p class="nu-date">NEW UPLOAD &middot; December 6, 2026</p>
         <button class="quiz-card" id="new1-open" type="button">
           <span class="quiz-card-title">MESL Elements 1</span>
@@ -843,7 +881,7 @@
     <div class="sub-tabs">
       <button class="active" data-target="md-elements1">Elements 1</button>
       <button data-target="md-elements">Elements 2</button>
-      <button data-target="md-new">New Upload<span class="tab-date">Dec 6, 2026</span></button>
+      <button data-target="md-new">New Upload</button>
       <button data-target="md-problems">Supplementary Problems</button>
     </div>
   </div>
@@ -1687,9 +1725,14 @@
     NU_QUIZZES.new1 = { title: "MESL Elements 1", data: toHub(e1, n1) };
     NU_QUIZZES.new2 = { title: "MESL Elements 2", data: toHub(e2, n2) };
   })();
+  // ── NEW UPLOAD (December 17, 2026): MESL 1 and 2 ──
+  NU_QUIZZES.new3 = { title: "MESL 1", data: [["For any two triangles, if an angle of one triangle is congruent to an angle of the other and if the two sides of one triangle are proportional to two sides of the other, they are what kind of triangles?", ["Complementary", "Supplementary", "Similar", "Dissimilar"], 2, "In similar triangles, corresponding angles are equal and corresponding sides are in proportion. One matching angle plus proportional sides is enough to call two triangles similar (AA or SAS similarity)."], ["An angle inscribed in a semi-circle is always?", ["Unaligned", "More than 90 deg.", "Less than 90 deg.", "90 deg."], 3, "By Thales' theorem, any angle inscribed in a semicircle, with the diameter as its base, is always a right angle (90 deg.)."], ["A factor repeated to produce a power is?", ["Numerator", "Square", "Quotient", "Root"], 3, "A factor that is multiplied by itself a certain number of times to produce a power is called a root of that power, e.g. 2 is the square root factor repeated to give 4."], ["A polygon with ten sides is?", ["Dodecagon", "Undecagon", "Decagon", "Tendicagon"], 2, "A ten-sided polygon is a decagon. (Dodecagon = 12 sides, undecagon = 11 sides.)"], ["Two angles having the same vertex and the side of one is the prolongation of the side of the other is?", ["Acute angle", "Scalene angle", "Obtuse angle", "Vertical angle"], 3, "Two angles that share a vertex, with the sides of one being the extensions of the sides of the other, are vertical angles, and they are always equal."], ["The volume of the cube is equal to the cube of the measure of its?", ["Angle", "Corner", "Edge", "Diagonal"], 2, "For a cube with edge length s, the volume is s\u00b3 \u2014 the cube of the edge."], ["If each two lines is perpendicular to the same line, then the lines are?", ["Perpendicular", "Parallel", "Tangent", "Converging"], 1, "Two lines perpendicular to the same line are parallel to each other (they never meet)."], ["Is a branch of mathematics dealing with integers and more generally, numeral computation?", ["Algebra", "Trigonometry", "Geometry", "Arithmetic"], 3, "Arithmetic is the branch of mathematics dealing with numbers and basic operations like addition, subtraction, multiplication and division of integers."], ["The power to which a number is raised is indicated by a small superior figure called?", ["Logarithm", "Increment", "Exponent", "Mantissa"], 2, "The small number written above and to the right of a base number, showing how many times it is multiplied by itself, is the exponent."], ["A number that can be exactly divided by two is?", ["Real", "Odd", "Integer", "Even"], 3, "A number exactly divisible by two, with no remainder, is an even number."], ["A space that is devoid of matter and in which the pressure is zero?", ["Block hole", "Outer space", "Vacuum", "Inner space"], 2, "A vacuum is a space with no matter in it, so there is no pressure (zero absolute pressure)."], ["Decrease in the value of a physical property due to the passage of time?", ["Inflation", "Depletion", "Recession", "Depreciation"], 3, "Depreciation is the gradual loss in value of a physical asset as time passes and it is used."], ["We may classify an interest rate which specifies the actual rate of interest on the principal for one year as?", ["Nominal rate", "Rate of return", "Exact interest rate", "Effective rate"], 3, "The effective interest rate is the actual annual rate earned or paid on the principal, accounting for compounding, unlike the nominal rate."], ["The ratio of the interest payment to the principal for a given unit of time and usually expressed as a percentage of the principal?", ["Interest", "Interest rate", "Investment", "Rate"], 1, "The interest rate is the ratio of the interest payment (per period) to the principal, usually expressed as a percentage."], ["Additional information for prospective bidders on contract documents issued prior to bidding date?", ["Depict", "Escalate", "Assessment", "Bid bulletin"], 3, "A bid bulletin provides additional or clarifying information to prospective bidders on the contract documents before the bidding date."], ["The paper currency issued by the Central Bank which forms part of the country\u2019s money supply?", ["T-bills", "Bank note", "Check", "Coupon"], 1, "A bank note is the paper currency issued by a country's central bank and forms part of its money supply."], ["Reduction in the level of national income and output usually accompanied by a fall in the general price level?", ["Devaluation", "Deflation", "Inflation", "Depreciation"], 1, "Deflation is a general decline in prices accompanied by falling national income and output \u2014 the opposite of inflation."], ["It is a series of equal payments occurring at equal interval of time?", ["Annuity", "Debt", "Amortization", "Deposit"], 0, "An annuity is a series of equal payments made at equal intervals of time."], ["The place where buyers and sellers come together?", ["Market", "Business", "Recreation center", "Buy and sell section"], 0, "A market is the place (physical or otherwise) where buyers and sellers meet to exchange goods and services."], ["A market whereby there is only one buyer of an item for which there are no good substitutes?", ["Monopsony", "Oligopoly", "Monopoly", "Oligopsony"], 0, "Monopsony is a market with only one buyer for a good that has no close substitutes, giving that buyer pricing power."], ["It is a series of equal payments occurring at equal interval of time where the first payment is made after several periods, after the beginning of the payment?", ["Perpetuity", "Ordinary annuity", "Annuity due", "Deferred annuity"], 3, "A deferred annuity is one where the first payment is postponed until several periods after the start of the annuity term."], ["The total income equal the total operating cost?", ["Balance sheet", "In place value", "Check and balance", "Breakeven no gain loss"], 3, "Breakeven (no gain, no loss) is the point where total income exactly equals total operating cost."], ["Kind of obligation which has no condition attached.", ["Analytic", "Pure", "Gratuitous", "Private"], 1, "A pure obligation is one that takes effect immediately and has no condition attached to it."], ["Direct labor cost incurred in the factory and direct material costs of all materials that go into production. The sum of these two direct costs is known as:", ["GS and A expenses", "Operating and Maintenance cost", "Prime cost", "O and M cost"], 2, "Prime cost is the sum of direct labor cost and direct material cost \u2014 the costs directly traceable to the product."], ["An index of short term paying ability is called?", ["Receivable turn over", "Profit margin ratio", "Current ratio", "Acid-test ratio"], 2, "The current ratio (current assets \u00f7 current liabilities) measures a firm's short-term ability to pay its obligations."], ["An artificial expense that spreads the purchase price of an asset or another property over a number of years.", ["Depreciation", "Sinking fund", "Amnesty", "Bond"], 0, "Depreciation is an artificial (non-cash) expense that spreads an asset's cost over its useful life for accounting purposes."], ["Estimated value at the end of the useful life.", ["Market value", "Fair value", "Salvage value", "Book value"], 2, "Salvage value is the estimated value of a property at the end of its useful life."], ["Consists of the actual counting or determination of the actual quantity of materials on hand as of a given date.", ["Physical inventory", "Material update", "Technological assessment", "Material count"], 0, "A physical inventory is the actual counting of materials on hand as of a specific date, as opposed to book records."], ["A series of uniform amounts over a period of time.", ["Depreciation", "Annuity", "Perpetuity", "Inflation"], 1, "An annuity is a series of uniform (equal) amounts paid or received over a period of time."], ["The quantity of a certain commodity that is offered for sale at a certain price at a given place and time.", ["Demand", "Supply", "Stocks", "Goods"], 1, "Supply is the quantity of a commodity that sellers are willing to offer for sale at a given price, place, and time."], ["Work-in-process is classified as,", ["An asset", "A liability", "An expense", "An owner\u2019s equity"], 0, "Work-in-process (partially finished goods) is classified as an asset on the balance sheet, specifically as part of inventory."], ["What is the highest position in the corporation?", ["President", "Board of Directors", "Chairman of the Board", "Stockholders"], 3, "Stockholders (shareholders), as owners of the corporation, hold the highest position \u2014 above the board, chairman, and president, who are elected to serve them."], ["Type of ownership in business where individuals exercise and enjoy the right in their own interest.", ["Equitable", "Public", "Private", "Pure"], 2, "Private ownership means individuals exercise and enjoy rights in their own interest, as opposed to public (government) ownership."], ["Decrease in the value of a physical property due to the passage of time.", ["Inflation", "Depletion", "Recession", "Depreciation"], 3, "Depreciation is the decrease in value of a physical property over time due to wear, age, or obsolescence."], ["An association of two or more individuals for the purpose of operating a business as co-owners for profit,", ["Sole proprietorship", "Company", "Partnership", "Corporation"], 2, "A partnership is formed by two or more individuals who agree to operate a business together as co-owners for profit."], ["We may classify an interest rate, which specifies the actual rate of interest on the principal for one year as;", ["Nominal rate", "Rate of return", "Exact interest rate", "Effective rate"], 3, "The effective rate of interest reflects the true annual return on principal, accounting for compounding within the year."], ["It is defined as the capacity of a commodity to satisfy human want.", ["Discount", "Luxury", "Necessity", "Utility"], 3, "Utility is the capacity of a good or service to satisfy a human want or need."], ["It is the amount which a willing buyer will pay a willing seller for a property where each has equal advantage and is under no compulsion to buy or sell.", ["Fair value", "Market value", "Book value", "Salvage value"], 0, "Fair value is what a willing buyer would pay a willing seller, with neither under compulsion and both having equal advantage/information."], ["This occurs in a situation where a commodity or service is supplied by a number of vendors and there is nothing to prevent additional vendors entering the market.", ["Perfect competition", "Oligopoly", "Monopoly", "Elastic demand"], 0, "Perfect competition exists when many vendors supply a good/service and nothing prevents new vendors from entering the market freely."], ["These are products or services that are desired by humans and will be purchased if money is available after the required necessities have been obtained,", ["Utilities", "Necessities", "Luxuries", "Product goods and services"], 2, "Luxuries are goods or services purchased with money left over after necessities have already been obtained."], ["These are products or services that are required to support human life and activities and will be purchased in somewhat the same quantity even though the price varies considerably,", ["Utilities", "Necessities", "Luxuries", "Product goods and services"], 1, "Necessities are goods/services essential to support life, purchased in roughly the same quantity regardless of price changes."], ["A condition where only a few individuals produce a certain product and the action of one will lead to almost the same action of others.", ["Oligopoly", "Semi-monopoly", "Monopoly", "Perfect competition"], 0, "Oligopoly is a market with only a few producers, where one firm's action (e.g. pricing) strongly influences the others' responses."], ["Grand total of the assets and operational capability of a corporation.", ["Authorized capital", "Investment", "Subscribed capital", "Money market"], 0, "Authorized capital is the total (grand) amount of capital stock a corporation is permitted to issue, reflecting its assets and operating capability."], ["The worth of the property equal to the original cost less depreciation.", ["Scrap value", "Face value", "Market value", "Book value"], 3, "Book value equals the original cost of an asset minus accumulated depreciation."], ["Money paid for the use of borrowed capital.", ["Discount", "Credit", "Interest", "Profit"], 2, "Interest is the money paid for the use (privilege) of borrowed capital."], ["Liquid assets such as cash and other assets that can be converted quickly into cash, such as accounts receivable and merchandise, are called", ["Total assets", "Fixed assets", "Current assets", "None of the above"], 2, "Current assets are liquid or near-liquid assets (cash, receivables, inventory) convertible to cash within a short period, usually a year."], ["The length of time which the property may be operated at a profit", ["Physical life", "Economic life", "Operating life", "All of the above"], 1, "Economic life is the length of time a property can be operated profitably, which may be shorter than its physical life."], ["The provision in the contract that indicates the possible adjustment of material cost and labor cost", ["Secondary clause", "Escalatory clause", "Contingency clause", "Main clause"], 1, "An escalatory clause allows the contract price to be adjusted for changes in material and labor costs over the project's duration."], ["The present worth of all depreciation over the economic life of the item is called", ["Book value", "Capital recovery", "Depreciation recovery", "Sinking fund"], 1, "Capital recovery is the present worth of all the depreciation (cost recovery) charges over an asset's economic life."], ["Gross profit, sales less cost of goods sold, as a percentage of sales is called", ["Profit margin", "Gross margin", "Net income", "Rate of return"], 1, "Gross margin is gross profit (sales minus cost of goods sold) expressed as a percentage of sales."]] };
+  NU_QUIZZES.new4 = { title: "MESL 2", data: [["Worth of the property as shown in the accounting records of an enterprise,", ["Fair value", "Market value", "Salvage value", "Book value"], 3, "Book value is an asset's worth as carried in the accounting records: original cost minus accumulated depreciation."], ["Those funds that are required to make the enterprise or project a going concern,", ["Initial investments", "Current accounts", "Working capital", "Subscribed capital"], 2, "Working capital is the funds needed to keep day-to-day operations running so the enterprise is a going concern."], ["A market situation where there is one seller with many buyer,", ["Monopoly", "Monopsony", "Oligopoly", "Oligopsony"], 0, "A monopoly is a market with one seller facing many buyers."], ["A market situation where there is one seller and one buyer,", ["Monopoly", "Monopsony", "Oligopoly", "Oligopsony"], 1, "A market with a single buyer and no substitutes is called a monopsony. When one seller faces one buyer, textbooks call it a bilateral monopoly, but monopsony is the reviewer's key for this item."], ["A market situation where there are few sellers and few buyers,", ["Oligopoly", "Oligopsony", "Bilateral oligopoly", "Bilateral Oligopsony"], 2, "Bilateral oligopoly describes a market with only a few sellers facing only a few buyers."], ["A market situation where there are only two buyers with many sellers,", ["Duopoly", "Oligopoly", "Duepsony", "Oligopsony"], 2, "Two buyers facing many sellers is a duopsony (spelled \u201cDuepsony\u201d in this reviewer) \u2014 the buy-side mirror of a duopoly."], ["Defined as the future value minus the present value.", ["Interest", "Rate of return", "Discount", "Capital"], 2, "Discount, in finance, is the difference obtained by subtracting the present value from the future value."], ["The ratio of the interest payment to the principal for a given unit of time and usually expressed as percentage of the principal,", ["Interest", "Interest rate", "Investment", "All of the above"], 1, "Interest rate is the interest payment expressed as a percentage of the principal for a given period."], ["Scrap value of an asset is sometimes known as,", ["Book value", "Salvage value", "Replacement value", "Future value"], 1, "Scrap value is another common name for salvage value \u2014 the value of an asset at the end of its useful life."], ["A type of annuity where the payments are made at the end of payment period starting from the first period,", ["Ordinary annuity", "Annuity due", "Deferred annuity", "Perpetuity"], 0, "An ordinary annuity has its payments made at the end of each period, starting from the first period."], ["Bond to which are attached coupons indicating the interest due and the date when such interest is to be paid,", ["Registered bond", "Coupon bond", "Mortgage bond", "Collateral trust bond"], 1, "A coupon bond has coupons attached that are redeemed periodically for the interest due."], ["\u201cWhen free competition exists the price of a product will be that value where supply is equal to the demand\u201d", ["Law of diminishing return", "Law of supply", "Law of demand", "Law of supply and demand"], 3, "This is the law of supply and demand: under free competition, price settles where supply equals demand."], ["The ratio of the net income to the owners equity is known as,", ["Price-earning ratio", "Profit margin ratio", "Return of investment", "Gross margin"], 2, "Net income divided by owners' equity is the return on investment (return on equity)."], ["Capitalized cost of any property is equal to the,", ["Annual cost", "First cost + interest of the first cost", "First cost + cost of perpetual maintenance", "First cost + salvage value"], 2, "Capitalized cost = first cost + the cost of perpetual (continuing) maintenance, used for infrastructure with indefinite life."], ["Which of the following depreciation methods cannot have a salvage value of zero?", ["Declining balance method", "Sinking fund method", "Straight line method", "SYD method"], 0, "The declining balance method computes its rate from the salvage value, so a salvage value of exactly zero makes the rate undefined (100%) \u2014 it cannot be zero in practice."], ["The lessening of value of an asset due to the decrease in the quantity available pertaining to the natural resources?", ["Depreciation", "Depletion", "Inflation", "Incremental cost"], 1, "Depletion is the loss in value of a natural resource (minerals, timber, oil) as its available quantity is used up."], ["An increase in the value of a capital asset is called", ["Profit", "Capital gain", "Capital expenditure", "Capital stock"], 1, "Capital gain is the increase in the value of a capital asset, realized when it is sold above its book/purchase cost."], ["Lands, buildings, plant and machinery are example of", ["Current assets", "Trade investments", "Fixed assets", "Intangible assets"], 2, "Land, buildings, plant and machinery are long-term, physical assets used in operations \u2014 fixed assets."], ["An angle that measures from the horizontal upward to an object is called", ["Right angle", "Acute angle", "Angle of elevation", "Angle of depression"], 2, "The angle of elevation is measured upward from the horizontal to a point above the observer."], ["Any number multiplied by _____ equals unity?", ["Infinity", "Itself", "Its reciprocal", "Zero"], 2, "Any number multiplied by its reciprocal (multiplicative inverse) equals 1 (unity), e.g., 4 \u00d7 (1/4) = 1."], ["A polygon with fifteen sides is called", ["Pentagon", "Dodecagon", "Pentadecagon", "Nonagon"], 2, "A 15-sided polygon is a pentadecagon (from Greek pente + deka, 5 + 10)."], ["The chord passing through the focus of the parabola and perpendicular to its axis is termed as:", ["Directrix", "Translated axis", "Latus rectum", "Asymptotes"], 2, "The latus rectum is the chord through the focus of a parabola, perpendicular to its axis."], ["For ordinary annuity, what is the value for periodic payment \u201cA\u201d?", ["Fi / [(1+i)^n \u2212 1]", "Pi / [(1+i)^n \u2212 1]", "Fi / [(1+n)^i \u2212 1]", "Fi / [1 + (1+i)^n]"], 0, "For an ordinary annuity, the sinking-fund-factor form gives A = Fi / [(1+i)^n \u2212 1], recovering the periodic payment A from a target future value F."], ["In a regular polygon, the perpendicular line drawn from the center of the inscribed circle to any one of the sides is called:", ["Radius", "Altitude", "Median", "Apothem"], 3, "The apothem is the perpendicular distance from the center of a regular polygon to one of its sides (the radius of the inscribed circle)."], ["For the flush tank type water closet, what is the main purpose of the tank?", ["Serves as a back rest", "To give water surge", "To hold a supply of water", "For rim support"], 2, "The tank of a flush-tank water closet stores a supply of water for the next flush, since the building's line pressure/flow alone may not be enough for an instant surge."], ["The section of the sphere cut by a plane through its center is termed as:", ["Small circle", "Semi-circle", "Big circle", "Great circle"], 3, "A great circle is formed when a plane passes through the center of a sphere, giving the largest possible circle on that sphere's surface."], ["The statement \u201ca + b = b + a\u201d is a,", ["Associative law of addition", "Commutative law of addition", "Associative law of multiplication", "Commutative law of multiplication"], 1, "a + b = b + a is the commutative law of addition: order doesn't change the sum."], ["Today is Monday. After 61 days, it will be:", ["Wednesday", "Saturday", "Sunday", "Thursday"], 1, "61 days = 8 weeks and 5 days (61 = 56 + 5). Five days after Monday lands on Saturday."], ["If two bodies of different masses, initially at rest, are acted upon by the same force for the same time, then what will be the same in both bodies?", ["Velocity", "Acceleration", "Kinetic energy", "Momentum"], 3, "Impulse (F\u00d7t) equals the change in momentum, and since force and time are the same for both bodies, their change in momentum (momentum, starting from rest) is the same \u2014 even though their resulting velocities differ because masses differ."], ["What is so very special about the number 8549176320?", ["It\u2019s a cyclic number", "It\u2019s a Fibonacci series", "It is the largest number yet enumerated orally", "It contains digits in an alphabetical order"], 3, "Spelled out, the digits of 8,549,176,320 (eight, five, four, nine, one, seven, six, three, two, zero) list every digit 0\u20139 exactly once in alphabetical order \u2014 its famous novelty."], ["A line segment joining two points on a circle is called:", ["Arc", "Tangent", "Sector", "Chord"], 3, "A chord is a line segment joining any two points on a circle."], ["The absorption of ink by blotting paper involves which phenomenon?", ["Siphon action", "Diffusion of ink through the blotting", "Viscosity of ink", "Capillary action phenomenon"], 3, "Blotting paper draws ink into its narrow fibers through capillary action \u2014 the same effect that pulls water up a thin tube."], ["Let a thin capillary tube be replaced with another tube of insufficient length then, what will happen to water?", ["Depressed", "Will overflow", "Change its meniscus", "Will not rise"], 1, "If a capillary tube is too short to let the liquid rise to its natural capillary height, the liquid simply reaches the top and overflows/bulges rather than stopping partway."], ["Why metals are good conductors of electricity?", ["They contain free electrons", "The atoms are lightly packed", "They have high melting point", "All of the above"], 0, "Metals conduct electricity well because they have free (delocalized) electrons that can move and carry charge through the lattice."], ["On 8th Feb, 2005 it was Tuesday. What was the day of the week on 8th Feb, 2004?", ["Tuesday", "Monday", "Sunday", "Wednesday"], 2, "2004 is a leap year, and Feb 29, 2004 falls between Feb 8, 2004 and Feb 8, 2005, adding an extra day to the usual 365. That's 366 days = 52 weeks + 2 days, so Feb 8, 2004 falls 2 days earlier in the week than Feb 8, 2005 (Tuesday) \u2014 landing on Sunday."], ["A five-pointed star is also known as:", ["Pentagon", "Pentagram", "Pentatron", "Quintagon"], 1, "A five-pointed star shape is called a pentagram."], ["The normal to a given plane is:", ["Lying on the plane", "Coplanar", "Perpendicular to the plane", "Parallel to the plane"], 2, "The normal to a plane is, by definition, the line perpendicular to that plane."], ["A plane section cut from a right circular cone by a plane perpendicular to the base of the cone is:", ["Parabola", "Circle", "Hyperbola", "Ellipse"], 2, "Cutting a right circular cone with a plane perpendicular to its base (and parallel to its axis) produces a hyperbola."], ["Which of the following statements is true?", ["All squares are rectangles and rhombuses.", "All rectangles are rhombuses, but not all rhombuses are rectangles.", "All squares are parallelograms, but not all squares are rectangles.", "All rhombuses are parallelograms and all parallelograms are rhombuses."], 0, "Every square is automatically a rectangle (four right angles) and a rhombus (four equal sides), making it both at once."], ["When a solid (ice and snow) changes into water vapor (gas) without moving through the liquid phase, the process is called", ["Condensation", "Evaporation", "Deposition", "Sublimation"], 3, "Sublimation is the direct solid-to-gas phase change, skipping the liquid phase \u2014 as with dry ice or snow evaporating in freezing, dry air."], ["It is the amount of energy needed to cool or heat 1 lb of water by one degree F.", ["Celsius", "Rankine", "Btu", "Calories"], 2, "A Btu (British thermal unit) is defined as the energy to raise (or lower) 1 lb of water by 1 \u00b0F."], ["One liter per second is equal to _____ gpm?", ["0.278 gpm", "15.85 gpm", "7.48 gpm", "264 gpm"], 1, "1 liter per second converts to about 15.85 US gallons per minute."], ["One btu/hr is equal to ______ kJ/hr?", ["3.96 kJ/hr", "1.055 kJ/hr", "4.40 kJ/hr", "3413 kJ/hr"], 1, "1 Btu/hr equals about 1.055 kJ/hr, since 1 Btu \u2248 1.055 kJ."], ["1 atm is equal to _____?", ["406.8 in. of water", "76 cm Hg", "14.7 psi", "All of the above"], 3, "Every one of these values is a correct equivalent of 1 atm: about 406.8 in. of water, 76 cm Hg, and 14.7 psi (also 101.3 kPa)."], ["1 horsepower is equal to ____ ?", ["2545 btu/hr", "550 ft-lb/s", "746 watts", "All of the above"], 3, "Every one of these values is a correct equivalent of 1 horsepower: about 2545 Btu/hr, 550 ft-lb/s, and 746 watts."], ["One m3/hr is equal to _____ ?", ["0.588 cfm", "4.4 gpm", "0.278 lps", "All of the above"], 3, "Every one of these is a correct equivalent of 1 m\u00b3/hr: about 0.588 cfm, 4.4 gpm, and 0.278 L/s."], ["One inch water column at 4 deg. C is equal ______?", ["0.036 psi", "250 Pa", "1.868 Torr", "All of the above"], 3, "Every one of these is a correct equivalent of 1 inch of water column at 4\u00b0C: about 0.036 psi, 250 Pa, and 1.868 Torr."], ["One kilowatt is equal to ______?", ["1.34 hp", "737.6 ft-lb/s", "3413 btu/hr", "All of the above"], 3, "Every one of these is a correct equivalent of 1 kilowatt: about 1.34 hp, 737.6 ft-lb/s, and 3413 Btu/hr."], ["One m^3 is equal to ______?", ["35.3 ft^3", "264.04 gal", "1000 li", "All of the above"], 3, "Every one of these is a correct equivalent of 1 m\u00b3: about 35.3 ft\u00b3, 264.04 gal, and 1000 liters."], ["One gpm is equal to ______?", ["0.063 lps", "0.2272 cmh", "1440 gpd", "All of the above"], 3, "Every one of these is a correct equivalent of 1 gpm: about 0.063 L/s, 0.2272 m\u00b3/hr, and 1440 gal/day."]] };
   var nuQuiz = initQuiz('nu', NU_QUIZZES, '#mesl', 'New Upload', 'new1');
   document.getElementById('new1-open').addEventListener('click', function () { nuQuiz.start('new1'); });
   document.getElementById('new2-open').addEventListener('click', function () { nuQuiz.start('new2'); });
+  document.getElementById('new3-open').addEventListener('click', function () { nuQuiz.start('new3'); });
+  document.getElementById('new4-open').addEventListener('click', function () { nuQuiz.start('new4'); });
   var meslQuiz = initQuiz('mesl1', MESL_QUIZZES, '#mesl', 'MESL elements', 'mesl1');
   ["mesl1", "mesl2", "alg1", "alg2", "alg3", "alg4", "phy1", "phy2", "mech1", "mel1", "mel2"].forEach(function (k) {
     document.getElementById(k + '-open').addEventListener('click', function () { meslQuiz.start(k); });
@@ -1740,5 +1783,104 @@
 
 </script>
 
+<script>
+  // ── Notifications: new uploads ──
+  // To announce a future upload, add one entry here (id must be unique, card = id of its quiz card).
+  var NOTIFS = [
+    { id: 'mesl-new3', title: 'MESL 1', date: 'December 17, 2026', where: 'MESL Portal \u00b7 New Upload', view: 'mesl', tab: 'mesl-new', card: 'new3-open' },
+    { id: 'mesl-new4', title: 'MESL 2', date: 'December 17, 2026', where: 'MESL Portal \u00b7 New Upload', view: 'mesl', tab: 'mesl-new', card: 'new4-open' },
+    { id: 'mesl-new1', title: 'MESL Elements 1', date: 'December 6, 2026', where: 'MESL Portal \u00b7 New Upload', view: 'mesl', tab: 'mesl-new', card: 'new1-open', old: true },
+    { id: 'mesl-new2', title: 'MESL Elements 2', date: 'December 6, 2026', where: 'MESL Portal \u00b7 New Upload', view: 'mesl', tab: 'mesl-new', card: 'new2-open', old: true },
+    { id: 'md-new5', title: 'MD Elements 5', date: 'December 6, 2026', where: 'MD Portal \u00b7 New Upload', view: 'md', tab: 'md-new', card: 'mdnew1-open', old: true },
+    { id: 'md-new6', title: 'MD Elements 6', date: 'December 6, 2026', where: 'MD Portal \u00b7 New Upload', view: 'md', tab: 'md-new', card: 'mdnew2-open', old: true }
+  ];
+  var SEEN_KEY = 'meh-seen-notifs';
+  var seen = [];
+  try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch (e) { seen = []; }
+  function saveSeen() { try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) {} }
+  NOTIFS.forEach(function (n) { if (n.old && seen.indexOf(n.id) === -1) seen.push(n.id); }); // older uploads start as read
+  function unseen() { return NOTIFS.filter(function (n) { return seen.indexOf(n.id) === -1; }); }
+
+  var nBtn = document.getElementById('notif-btn');
+  var nBadge = document.getElementById('notif-badge');
+  var nPop = document.getElementById('notif-pop');
+
+  function paintBadge() {
+    var c = unseen().length;
+    nBadge.hidden = c === 0;
+    nBadge.textContent = c > 9 ? '9+' : String(c);
+    nBtn.setAttribute('aria-label', c ? 'Notifications, ' + c + ' new' : 'Notifications');
+  }
+  function stripTag(n) {
+    var card = document.getElementById(n.card);
+    var tag = card && card.querySelector('.new-tag');
+    if (tag) tag.remove();
+  }
+  function markSeen(n) {
+    if (seen.indexOf(n.id) === -1) { seen.push(n.id); saveSeen(); }
+    stripTag(n);
+    paintBadge();
+  }
+  function closePop() { nPop.hidden = true; nBtn.setAttribute('aria-expanded', 'false'); }
+
+  function goTo(n) {
+    closePop();
+    var view = document.getElementById('view-' + n.view);
+    // leave an open quiz first so the tabs are visible again
+    var open = view.querySelector('[id$="-quiz"]:not([hidden]) .back-btn');
+    if (open) open.click();
+    if (location.hash !== '#' + n.view) location.hash = n.view;
+    var tabBtn = view.querySelector('.sub-tabs button[data-target="' + n.tab + '"]');
+    if (tabBtn) tabBtn.click();
+    window.scrollTo(0, 0);
+  }
+
+  function showList(items) {
+    nPop.innerHTML = '';
+    var head = document.createElement('div');
+    head.className = 'notif-head';
+    head.textContent = 'Notifications';
+    nPop.appendChild(head);
+    if (!items.length) {
+      var empty = document.createElement('div');
+      empty.className = 'notif-empty';
+      empty.textContent = "You're all caught up. No new uploads.";
+      nPop.appendChild(empty);
+    }
+    items.forEach(function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'notif-item';
+      b.innerHTML = '<b></b><span></span><em></em>';
+      var isNew = unseen().indexOf(n) !== -1;
+      b.children[0].textContent = n.title;
+      b.children[1].textContent = n.where;
+      b.children[2].textContent = (isNew ? 'NEW \u00b7 ' : '') + 'Uploaded ' + n.date;
+      if (isNew) b.classList.add('is-new');
+      b.addEventListener('click', function () { goTo(n); });
+      nPop.appendChild(b);
+    });
+    nPop.hidden = false;
+    nBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  nBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!nPop.hidden) { closePop(); return; }
+    showList(NOTIFS);
+  });
+  document.addEventListener('click', function (e) {
+    if (!nPop.hidden && !document.getElementById('notif').contains(e.target)) closePop();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+
+  NOTIFS.forEach(function (n) {
+    var card = document.getElementById(n.card);
+    if (!card) return;
+    card.addEventListener('click', function () { markSeen(n); });
+    if (seen.indexOf(n.id) !== -1) stripTag(n);
+  });
+  paintBadge();
+</script>
 </body>
 </html>
